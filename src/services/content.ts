@@ -22,14 +22,14 @@ export async function getTexts(options?: RecordFullListOptions): Promise<TextRec
     const defaultOptions: RecordFullListOptions = {
         filter: 'type = "text"'
     };
-    const pb = getPocketbaseInstance();
+    const pb = await getPocketbaseInstance();
     return await pb.collection('website_texts').getFullList({...defaultOptions, ...options})
 }
 
 export async function getHtml(name: string, options?: RecordListOptions): Promise<string> {
     const filter = `name = "${name}" && type = "html"`;
     const defaultOptions: RecordListOptions = {};
-    const pb = getPocketbaseInstance();
+    const pb = await getPocketbaseInstance();
     const record = await pb.collection('website_texts').getFirstListItem<HtmlRecord>(filter, {...defaultOptions, ...options});
     return record.html;
 }
@@ -44,13 +44,13 @@ export async function getProjects(options?: RecordFullListOptions): Promise<Proj
     const defaultOptions: RecordFullListOptions = {
         sort: 'title'
     };
-    const pb = getPocketbaseInstance();
+    const pb = await getPocketbaseInstance();
     return await pb.collection('projects').getFullList({ ...defaultOptions, ...options });
 }
 
 export async function getGalleries(options?: RecordFullListOptions): Promise<Gallery[]> {
     const defaultOptions: RecordFullListOptions = {};
-    const pb = getPocketbaseInstance();
+    const pb = await getPocketbaseInstance();
     return await pb.collection('gallery_display').getFullList({ ...defaultOptions, ...options });
 }
 
@@ -60,6 +60,6 @@ export async function getLinks(options?: RecordFullListOptions): Promise<Link[]>
         fields: '*,expand.tags',
         sort: '-created'
     };
-    const pb = getPocketbaseInstance();
+    const pb = await getPocketbaseInstance();
     return await pb.collection('links').getFullList<Link>({ ...defaultOptions, ...options });
 }
